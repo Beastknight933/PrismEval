@@ -1,0 +1,137 @@
+{
+  "generated_at_utc": "2026-12-04T18:55:24.516872+00:00",
+  "git_branch": "feat/ai-evaluator",
+  "base_commit": "986fc6d",
+  "python_version": "3.12.10",
+  "base_seed": 20261204,
+  "task1_status": "VERIFIED_TASK1",
+  "provisional": false,
+  "benchmark_valid": true,
+  "pipeline_counts": {
+    "total_base_tasks_generated": 180,
+    "total_rendered_real": 180,
+    "oracle_pass": 130,
+    "oracle_reject": 50,
+    "oracle_error": 0,
+    "oracle_reject_rate": 0.2778,
+    "oracle_mismatch_rate": 0.0167,
+    "oracle_rejection_reasons": {
+      "answer_margin_violation": 48,
+      "color_mismatch": 3,
+      "line_marker_separation_too_small": 2
+    },
+    "accepted_real": 130,
+    "rejected_preserved": 50,
+    "twin_count": 130,
+    "twin_coverage_of_oracle_accepted": 1.0,
+    "twin_coverage_of_base_180": 0.7222,
+    "blank_count": 130,
+    "mismatched_count": 130,
+    "control_count": 260,
+    "total_emitted_records": 520,
+    "control_rate_of_emitted": 0.5,
+    "pixel_diff_reject_count": 0,
+    "eval_records_written": 1560
+  },
+  "accepted_by_axis_tier": {
+    "axis_1_tier_1": 10,
+    "axis_1_tier_2": 8,
+    "axis_1_tier_3": 4,
+    "axis_2_tier_1": 10,
+    "axis_2_tier_2": 9,
+    "axis_2_tier_3": 8,
+    "axis_3_tier_1": 9,
+    "axis_3_tier_2": 3,
+    "axis_3_tier_3": 4,
+    "axis_4_tier_1": 8,
+    "axis_4_tier_2": 12,
+    "axis_4_tier_3": 9,
+    "axis_5_tier_1": 12,
+    "axis_5_tier_2": 12,
+    "axis_5_tier_3": 12
+  },
+  "artifact_sha256": {
+    "render_manifest_jsonl": "52fe101217fd6debd6c4528b18f4d764878f72a8c21555e5ccba0646b5a0d262",
+    "cases_manifest_jsonl": "55ace3a71c8c1aa0429e82fc535f44bccea9c6c8a6f8db365dc3cc5dfa3e92ac",
+    "evaluation_jsonl": "35dba29d6937fefaf3f7f72efa41bee9f87727865568f881547fa94596c45b3b",
+    "emitted_provisional_jsonl": "fbd0b84453664e386682f5323bbbe29c7ae353bc399b3fe4ac54e4cfcea19b81",
+    "lineage_jsonl": "222d2b68b2462e53defd4f5ebf929c292d709c5c00210777510aa28769cc554b",
+    "rejected_lineage_jsonl": "3c21afb2dfe644186670e1d1613917dd0ebb71550300f2d1a8e2476f6fadc847",
+    "mutator_summary_json": "55c40d5a512391d81e450a846c417e66875e1ed9016090e01ca435856aa52e42",
+    "report_json": "1df91c07a3188e4024e7e70923a3dc09d8a7a706975c4e0a7f408f3ece829807"
+  },
+  "keyless_mock_models": [
+    "mock/perfect-oracle",
+    "mock/random-guesser",
+    "mock/prior-only"
+  ],
+  "mock_evaluation_summaries": {
+    "mock/perfect-oracle": {
+      "total_records": 520,
+      "accuracy_real": 1.0,
+      "accuracy_twin": 1.0,
+      "accuracy_blank": 0.0,
+      "accuracy_mismatched": 0.2231,
+      "visual_reliance_delta_blank": 1.0,
+      "visual_reliance_delta_mismatched": 0.7769,
+      "counterfactual_consistency": 1.0,
+      "parse_failure_rate": 0.0,
+      "refusal_rate": 0.25
+    },
+    "mock/random-guesser": {
+      "total_records": 520,
+      "accuracy_real": 0.0615,
+      "accuracy_twin": 0.1231,
+      "accuracy_blank": 0.1692,
+      "accuracy_mismatched": 0.1154,
+      "visual_reliance_delta_blank": -0.1077,
+      "visual_reliance_delta_mismatched": -0.0538,
+      "counterfactual_consistency": 0.0,
+      "parse_failure_rate": 0.0,
+      "refusal_rate": 0.0
+    },
+    "mock/prior-only": {
+      "total_records": 520,
+      "accuracy_real": 0.0,
+      "accuracy_twin": 0.0,
+      "accuracy_blank": 0.0,
+      "accuracy_mismatched": 0.0,
+      "visual_reliance_delta_blank": 0.0,
+      "visual_reliance_delta_mismatched": 0.0,
+      "counterfactual_consistency": 0.0,
+      "parse_failure_rate": 0.0,
+      "refusal_rate": 0.0
+    }
+  },
+  "declared_live_models": [
+    "openai/gpt-4o",
+    "anthropic/claude-3-7-sonnet-latest",
+    "gemini/gemini-2.5-flash"
+  ],
+  "live_eval_preflight": {
+    "litellm_available": true,
+    "explicit_authorization": false,
+    "ready_for_live_eval": false,
+    "providers": {
+      "openai": {
+        "has_credentials": false,
+        "checked_env_vars": [
+          "OPENAI_API_KEY"
+        ]
+      },
+      "anthropic": {
+        "has_credentials": false,
+        "checked_env_vars": [
+          "ANTHROPIC_API_KEY"
+        ]
+      },
+      "google": {
+        "has_credentials": false,
+        "checked_env_vars": [
+          "GEMINI_API_KEY",
+          "GOOGLE_API_KEY"
+        ]
+      }
+    }
+  }
+}
