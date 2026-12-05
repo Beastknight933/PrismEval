@@ -1,0 +1,24 @@
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets & environment variables (NEVER commit API keys)
+.env
+.env.*
+!.env.example
+
+# Local scratch / temporary caches (keep outputs/ committed per PrismEval spec)
+.cache/
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
