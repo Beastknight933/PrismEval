@@ -166,9 +166,11 @@ Every candidate PNG must satisfy strict pixel-level thresholds configured in `Or
 - **Directed Graph Structural Checks:** Node detection radius `graph_node_search_radius_px = 34`, Bezier edge corridor half-width `graph_edge_corridor_half_width_px = 7` with coverage $\ge 0.25$, plus connectivity verification over `target_hops`.
 
 ### Localized Pixel-Difference Gate (`verify_localized_pixel_diff`)
-Let $D(y, x) = \max_{c \in \{R,G,B\}} |I_{\text{real}}(y, x, c) - I_{\text{twin}}(y, x, c)| > 12$ (`pixel_diff_channel_threshold = 12`), and let $R_{\text{pad}}$ be the expected element bounding box padded by `28.0 px`:
+Let $D(y, x) = \max_{c \in \{R,G,B\}} |I_{\text{real}}(y, x, c) - I_{\text{twin}}(y, x, c)| > 12$ (`pixel_diff_channel_threshold = 12`), let $N_{\text{changed}}$ be the total number of changed pixels, and let $R_{\text{pad}}$ be the expected element bounding box padded by `28.0 px`:
 
-$$\text{changed\_pixels} \ge 15, \quad \frac{\text{changed\_pixels}}{W \cdot H} \le 0.18, \quad \frac{\sum_{(y,x) \in R_{\text{pad}}} \mathbb{1}[D(y,x) > 12]}{\text{changed\_pixels}} \ge 0.85$$
+```math
+N_{\text{changed}} \ge 15, \qquad \frac{N_{\text{changed}}}{W \cdot H} \le 0.18, \qquad \frac{\sum_{(y,x) \in R_{\text{pad}}} \mathbb{1}[D(y,x) > 12]}{N_{\text{changed}}} \ge 0.85
+```
 
 Any twin producing fewer than `15` changed pixels, altering $> 18\%$ of the canvas, or exhibiting $> 15\%$ unexplained pixel changes outside the mutated element box is rejected cleanly into `rejected_lineage`.
 
@@ -178,10 +180,17 @@ Any twin producing fewer than `15` changed pixels, altering $> 18\%$ of the canv
 
 - **Hybrid Numeric Grading (`factory/grader.py`):**
 
-  $$|\text{pred} - \text{truth}| \le \max(\text{abs\_tol},\, \text{rel\_tol} \cdot |\text{truth}|)$$
+```math
+|\text{pred} - \text{truth}| \le \max(\tau_{\text{abs}},\, \tau_{\text{rel}} \cdot |\text{truth}|)
+```
+
+where $\tau_{\text{abs}}$ = `abs_tol` and $\tau_{\text{rel}}$ = `rel_tol`.
 
 - **Visual Reliance Deltas (`summarize_model_records`):**
-  $$\Delta_{\text{blank}} = \text{Acc}_{\text{REAL}} - \text{Acc}_{\text{BLANK}}, \qquad \Delta_{\text{mismatched}} = \text{Acc}_{\text{REAL}} - \text{Acc}_{\text{MISMATCHED}}$$
+
+```math
+\Delta_{\text{blank}} = \text{Acc}_{\text{REAL}} - \text{Acc}_{\text{BLANK}}, \qquad \Delta_{\text{mismatched}} = \text{Acc}_{\text{REAL}} - \text{Acc}_{\text{MISMATCHED}}
+```
 
 - **Counterfactual Consistency:** Fraction of paired `(REAL, TWIN)` tasks answered correctly under **both** conditions, plus chance-corrected categorical score $\frac{C_{\text{obs}} - \bar{p}_{\text{pair}}}{1 - \bar{p}_{\text{pair}}}$ where $p_{\text{pair}} = 1/K^2$.
 - **Automatic Failure Taxonomy (`CAUSE_TO_FAILURE_TYPE`):** Maps wrong predictions matched against precomputed distractors into `color_prior_error`, `legend_swap`, `wrong_panel_or_wrong_x`, `neighbor_confusion`, `single_reading_shortcut`, `hop_or_negation_error`, alongside `refusal`, `format_or_parse_failure`, and `unclassified`.
