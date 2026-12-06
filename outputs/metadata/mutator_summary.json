@@ -1,0 +1,18 @@
+{
+  "total_real_input": 180,
+  "real_oracle_passed": 130,
+  "real_oracle_rejected": 50,
+  "twin_count": 130,
+  "twin_coverage_rate": 1.0,
+  "blank_count": 130,
+  "mismatched_count": 130,
+  "control_count": 260,
+  "total_emitted_cases": 520,
+  "control_rate": 0.5,
+  "control_denominator_description": "control_count (BLANK + MISMATCHED) divided by total_emitted_cases (REAL + TWIN + BLANK + MISMATCHED)",
+  "oracle_reject_count": 50,
+  "pixel_diff_reject_count": 0,
+  "integration_status": "VERIFIED_TASK1",
+  "provisional": false,
+  "benchmark_valid": true
+}
